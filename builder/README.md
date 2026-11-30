@@ -44,16 +44,21 @@ gen_carte(
 - Les paramètres finaux de `macarte` nommés comme une clé de `datasets`, `attribution_config`
   ou `tile_provider_api_key` sont fournis par la page ; les autres reçoivent, dans l'ordre,
   les valeurs déclarées dans `select` (`"xl_sheetnames"`, `"xl_cols"`, `"text"` ou une liste
-  de choix). `"text"` affiche une entrée libre vide au départ ; ne la déclarez que si vous
-  souhaitez montrer ce champ. La valeur peut par exemple servir au titre :
+  de choix). `select` est obligatoire et doit déclarer `"xl_sheetnames"` (la feuille Excel) ;
+  les autres contrôles sont facultatifs. `"text"` affiche une entrée libre vide au départ.
+  La valeur peut par exemple servir au titre :
 
   ```python
-  def macarte(xl, titre):
+  def macarte(xl, feuille, titre):
       ...
       return CarteDynMulti(..., map_config=MapConfig(title=titre))
 
 
-  gen_carte(macarte, ..., select={"Titre de la carte": "text"})
+  gen_carte(
+      macarte,
+      ...,
+      select={"Feuille": "xl_sheetnames", "Titre de la carte": "text"},
+  )
   ```
 - `macarte` est copiée dans la page : elle ne peut utiliser que ses arguments, les noms
   importés par la page (`cartes_multicouches`, `pd`, `gpd`...) et les fonctions des modules

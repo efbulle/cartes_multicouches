@@ -239,7 +239,7 @@ def gen_carte(
     filepath: Path | str = Path("output/gen_cartes.html"),
     *,
     datasets: Mapping[str, Dataset | Path | str] | None = None,
-    select: Mapping[str, Literal["xl_sheetnames", "xl_cols", "text"] | list[str]] | None = None,
+    select: Mapping[str, Literal["xl_sheetnames", "xl_cols", "text"] | list[str]],
     geoloc_modules: Sequence[Path | str] | None = None,
     standalone: bool = True,
     wheel_path: Path | str | None = None,
@@ -264,8 +264,9 @@ def gen_carte(
         datasets: jeux de données accessibles dans `mafunc` sous le nom de leur clé ;
             les jeux "geo" peuvent aussi servir de référentiels à la configuration JSON.
         select: paramètres affichés dans la page (un par argument de `mafunc` après `xl`).
-            `"text"` affiche une entrée texte ; sa valeur, vide par défaut, est transmise
-            comme les autres paramètres. Les champs absents de `select` ne sont pas affichés.
+            Obligatoire et doit inclure `"xl_sheetnames"`. `"text"` affiche une entrée texte ;
+            sa valeur, vide par défaut, est transmise comme les autres paramètres.
+            Les champs absents de `select` ne sont pas affichés.
         geoloc_modules: fichiers Python injectés dans la page (fonctions utilisables
             par `mafunc`, ex. `ajoute_geo`). Par défaut :
             `[cartes_builder.geoloc, cartes_builder.spec]` — le second fournit
@@ -285,6 +286,8 @@ def gen_carte(
         Le chemin du fichier HTML écrit.
     """
     datasets = {name: _as_dataset(ds) for name, ds in (datasets or {}).items()}
+    if not isinstance(select, Mapping) or "xl_sheetnames" not in select.values():
+        raise ValueError("`select` doit déclarer au moins un sélecteur `xl_sheetnames`.")
     template_globals = BASE_TEMPLATE_GLOBALS | set(datasets)
     filepath = Path(filepath).with_suffix(".html")
 
@@ -390,7 +393,7 @@ def gen_carte(
         pyscript_version=pyscript_version,
         bokeh_version=bokeh_version or pkg_version("bokeh"),
         xyzservices_version=xyzservices_version or pkg_version("xyzservices"),
-        selecteurs=_selectors_html(select or {}),
+        selecteurs=_selectors_html(select),
         manifest_json=_json_for_script(manifest),
         attribution_json=_json_for_script(dict(attribution_config or {})),
         api_key_literal=repr(api_key),
