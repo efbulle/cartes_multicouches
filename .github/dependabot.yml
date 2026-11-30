@@ -5,7 +5,7 @@ updates:
     assignees:
       - "efbulle"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
       all-github-actions:
         applies-to: version-updates
@@ -23,7 +23,7 @@ updates:
     assignees:
       - "efbulle"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
       all-python-dependencies:
         applies-to: version-updates
@@ -42,7 +42,7 @@ updates:
     assignees:
       - "efbulle"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
       all-pre-commit-hooks:
         applies-to: version-updates
