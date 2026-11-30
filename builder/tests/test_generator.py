@@ -1,5 +1,6 @@
 import base64
 import gzip
+import inspect
 import json
 import re
 import zipfile
@@ -260,4 +261,8 @@ def test_selecteur_feuille_requis(tmp_path, wheel):
 
 def test_argument_select_obligatoire(tmp_path, wheel):
     with pytest.raises(TypeError, match="select"):
-        gen_carte(macarte_avec_titre, tmp_path / "a", wheel_path=wheel)
+        inspect.signature(gen_carte).bind(
+            macarte_avec_titre,
+            tmp_path / "a",
+            wheel_path=wheel,
+        )
